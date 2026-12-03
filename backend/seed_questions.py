@@ -97,6 +97,49 @@ QUESTIONS = [
      "Use STAR with a real example like an exam or project deadline; plan and set priorities; ask for help early; say what you learned."),
 
 
+         # ---------- Web and general technical ----------
+    ("technical", "JavaScript", "easy",
+     "What is the difference between var, let and const in JavaScript?",
+     "var is function scoped and can be redeclared; let and const are block scoped; const cannot be reassigned but an object inside it can still change; use const by default and let when the value must change."),
+    ("technical", "JavaScript", "medium",
+     "What is a closure in JavaScript? Give a small example.",
+     "A function remembers the variables of the outer function even after the outer function has finished; example: a counter function that keeps its count; used for private data."),
+    ("technical", "Web", "medium",
+     "What happens when you type a URL in the browser and press Enter?",
+     "Browser finds the IP address using DNS; connects to the server with TCP and TLS for https; sends an HTTP request; server sends back a response; browser reads the HTML and loads CSS and JavaScript; then shows the page."),
+    ("technical", "Web", "easy",
+     "What is a REST API?",
+     "An API that uses URLs for things and HTTP methods for actions: GET reads, POST adds, PUT changes, DELETE removes; stateless, so every request has all it needs; usually sends JSON; uses status codes like 200 and 404."),
+    ("technical", "Web", "medium",
+     "What is the difference between cookies, localStorage and sessions?",
+     "Cookies are small data sent to the server with every request; localStorage stays only in the browser and is not sent; a session is kept on the server and the browser holds only a session id in a cookie; never keep secrets in localStorage."),
+    ("technical", "Web", "hard",
+     "What is CORS and why does the browser block some requests?",
+     "Browsers only allow a page to call its own origin by default (same-origin policy); to call another origin, the server must allow it with headers like Access-Control-Allow-Origin; it protects the user in the browser and is not a server firewall."),
+    ("technical", "Git", "medium",
+     "What is the difference between git merge and git rebase?",
+     "Merge joins two branches with a merge commit and keeps the full history; rebase moves your commits on top of the other branch and makes the history a straight line; do not rebase branches that others already use."),
+    ("technical", "Python", "medium",
+     "What is a decorator in Python?",
+     "A function that takes another function and returns a new one with extra behaviour; added with the @ sign above a function; example: logging or checking login without changing the original code."),
+
+    # ---------- More DSA ----------
+    ("dsa", "Recursion", "easy",
+     "What is recursion and why does it need a base case?",
+     "A function calls itself on a smaller version of the problem; the base case is where it stops; without it the calls never end and the program crashes with a stack overflow; example: factorial."),
+    ("dsa", "Complexity", "medium",
+     "Explain Big O notation in simple words. What is the difference between time and space complexity?",
+     "Big O tells how the work grows when the input grows; time complexity counts the steps, space complexity counts the extra memory; examples: O(1) constant, O(n) one loop, O(n squared) loop inside loop, O(log n) halving each step."),
+
+    # ---------- More HR ----------
+    ("hr", "Projects", "medium",
+     "Tell me about a project you are proud of.",
+     "Pick a real project you built; say the problem it solves; say what YOU did and which tools you used; share one hard problem you fixed; end with the result and what you would improve."),
+    ("hr", "Learning", "easy",
+     "How do you keep learning new technologies?",
+     "Give real habits: building small projects, reading documentation, watching tutorials and then coding along; give one recent example of something new you learned; show that you learn by doing."),
+
+
 ]
 
 def seed_questions():
