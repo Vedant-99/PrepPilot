@@ -79,6 +79,19 @@ def init_db():
             FOREIGN KEY (user_id)  REFERENCES users(id)      
         )
     """)
+
+    # Coding practice: one row for each problem a user ticked as solved
+    # problem_id is the id of the problem from our coding_problems.py list
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS coding_progress (
+        id              INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id         INTEGER NOT NULL,
+        problem_id      INTEGER NOT NULL,
+        solved_at       TEXT DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE (user_id, problem_id),
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        )
+    """)
     conn.commit()
     conn.close()
 
