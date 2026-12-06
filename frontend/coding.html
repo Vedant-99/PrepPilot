@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Practice | PrepPilot</title>
+    <!-- This page has its own look: css/coding.css -->
+    <link rel="stylesheet" href="css/coding.css">
+</head>
+<body>
+    <div class="coding">
+
+        <!-- Top bar: logo, page links and the logged-in user -->
+        <header class="topnav">
+            <a href="index.html" class="tn-logo">
+                <span class="tn-logo-mark">PP</span>
+                PrepPilot
+            </a>
+
+            <nav class="tn-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="profile.html">Profile</a>
+                <a href="mock-interview.html">Mock Interview</a>
+                <a href="coding.html" class="current">Coding Practice</a>
+                <a href="placement-tracker.html">Placement Tracker</a>
+            </nav>
+
+            <div class="tn-user">
+                <div class="tn-avatar" id="user-initials">?</div>
+                <div class="tn-user-text">
+                    <strong id="user-name">Loading...</strong>
+                    <span id="user-email"></span>
+                </div>
+                <button type="button" id="logout-btn" class="tn-logout">Log out</button>
+            </div>
+        </header>
+
+        <main class="cp-main">
+
+            <!-- Big heading: JS fills in the real solved count -->
+            <section class="cp-hero">
+                <p class="eyebrow">Practice tracker</p>
+                <h1>Coding practice</h1>
+                <p class="hero-note">Solve problems on any website, then come back and tick them here.</p>
+                <p class="solved-summary" id="solved-summary">Loading...</p>
+            </section>
+
+            <!-- Coding websites: JS puts the link cards here -->
+            <section class="cp-section">
+                <h2>Coding platforms</h2>
+                <div class="card-grid" id="platform-list"></div>
+            </section>
+
+            <!-- Popular sheets made by other people: JS puts the link cards here -->
+            <section class="cp-section">
+                <h2>Popular sheets</h2>
+                <div class="card-grid" id="sheet-list"></div>
+            </section>
+
+            <!-- Topic tracker: JS puts one box for each topic here -->
+            <section class="cp-section">
+                <h2>Topic tracker</h2>
+                <p id="coding-message" class="coding-message"></p>
+                <div class="topic-list" id="topic-list"></div>
+            </section>
+
+        </main>
+    </div>
+    <script src="js/coding.js"></script>
+</body>
+</html>
