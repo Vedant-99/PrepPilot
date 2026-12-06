@@ -104,6 +104,38 @@ function renderLinkCards(container, items) {
         container.append(card);
     }
 }
+//  Save a tick (or remove it ) on the server, then draw the page again
+async function saveTick(problemId, isChecked){
+    // Ticked -> POST /api/coding/3 
+    // Unticked -> DELETE /api/coding/3
+
+    const method = isChecked ? "POST" : "DELETE";
+    try {
+        const response = await fetch("/api/coding/"+ problemId, { method: method});
+        if(response.status === 401) {
+            window.location.href = "login.html";
+            return;
+        }
+        if(!response.ok){
+            showMessage("Could not save your tick, Try again.");
+            renderTopics();
+            return;
+        }
+        showMessage("");
+
+        //  Update our own list, so we don't need to ask the server again
+        if(isChecked) {
+            solvedIds.push(problemId);
+        }
+        else{
+            solvedIds = solvedIds.filter((id) => id !== problemId);
+        }
+        renderTopics();
+    } catch (error) {
+        showMessage("Cannot reach the server, Is it running?");
+        renderTopics();
+    }
+}
 
 // Make ONE problem row: tick box, title, platform and Solve link
 function makeProblemRow(problem) {
@@ -116,6 +148,7 @@ function makeProblemRow(problem) {
     const tick = document.createElement("input");
     tick.type = "checkbox";
     tick.checked = isSolved;
+    tick.addEventListener("change", () => saveTick(problem.id, tick.checked));
 
     const title = document.createElement("span");
     title.className = "problem-title";
