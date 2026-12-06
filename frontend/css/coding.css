@@ -1,0 +1,599 @@
+/* ---------- Basics ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    background: #07070d;
+    color: #f4f4f8;
+    line-height: 1.55;
+}
+
+/* Soft colored glow in the background (stays fixed while scrolling) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(600px circle at 15% 0%, rgba(124, 92, 255, 0.22), transparent 60%),
+        radial-gradient(500px circle at 90% 10%, rgba(34, 211, 238, 0.14), transparent 60%);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ---------- Top bar ---------- */
+.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 32px;
+    background: rgba(7, 7, 13, 0.7);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tn-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.tn-logo-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7c5cff, #22d3ee);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.tn-links {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.tn-links a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #9a9ab0;
+    font-size: 0.92rem;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tn-links a:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #f4f4f8;
+}
+
+/* The link of the page we are on */
+.tn-links a.current {
+    background: rgba(124, 92, 255, 0.2);
+    color: #c4b5ff;
+    font-weight: 600;
+}
+
+.tn-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tn-avatar {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c5cff, #22d3ee);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.tn-user-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.tn-user-text strong {
+    font-size: 0.92rem;
+}
+
+.tn-user-text span {
+    font-size: 0.78rem;
+    color: #9a9ab0;
+}
+
+.tn-logout {
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: transparent;
+    color: #f4f4f8;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.tn-logout:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Page layout ---------- */
+.cp-main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+}
+
+/* Sections slide up softly when the page opens */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cp-hero,
+.cp-section {
+    animation: rise 0.6s ease both;
+}
+
+.cp-section:nth-of-type(2) { animation-delay: 0.08s; }
+.cp-section:nth-of-type(3) { animation-delay: 0.16s; }
+.cp-section:nth-of-type(4) { animation-delay: 0.24s; }
+
+/* ---------- Big heading ---------- */
+.cp-hero {
+    margin-bottom: 64px;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 5px 14px;
+    border: 1px solid rgba(124, 92, 255, 0.4);
+    border-radius: 999px;
+    background: rgba(124, 92, 255, 0.12);
+    color: #c4b5ff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* The big title has gradient colored text */
+.cp-hero h1 {
+    margin: 18px 0 14px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    background: linear-gradient(120deg, #ffffff 20%, #a78bfa 60%, #22d3ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-note {
+    max-width: 520px;
+    color: #9a9ab0;
+    font-size: 1.05rem;
+}
+
+.solved-summary {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #6ee7b7;
+    font-weight: 600;
+}
+
+/* ---------- Sections ---------- */
+.cp-section {
+    margin-bottom: 56px;
+}
+
+.cp-section h2 {
+    margin-bottom: 18px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Link cards (platforms and sheets) ---------- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.link-card {
+    position: relative;
+    display: block;
+    padding: 20px 48px 20px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Colored layer behind the text: invisible at first, fades in on hover */
+.link-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #7c5cff, #22d3ee);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Keep the text above the colored layer */
+.link-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Arrow on the right: hidden at first, slides in on hover */
+.link-card::after {
+    content: "\2192";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    z-index: 1;
+    transform: translate(-12px, -50%);
+    opacity: 0;
+    font-size: 1.3rem;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.link-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(167, 139, 250, 0.7);
+    box-shadow: 0 14px 34px rgba(124, 92, 255, 0.35);
+}
+
+.link-card:hover::before {
+    opacity: 1;
+}
+
+.link-card:hover::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+
+.link-card-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.link-card-by {
+    margin-top: 2px;
+    font-size: 0.85rem;
+    color: #9a9ab0;
+    transition: color 0.3s ease;
+}
+
+.link-card:hover .link-card-by {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Topic tracker ---------- */
+.coding-message {
+    margin-bottom: 12px;
+    color: #fb7185;
+    font-size: 0.92rem;
+}
+
+.topic-list {
+    display: block;
+}
+
+/* Two columns: topic menu on the left, problems of the open topic on the right */
+.tracker-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+/* ----- Left side: the topic menu ----- */
+.topic-menu {
+    position: sticky;
+    top: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.topic-tab {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #f4f4f8;
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.topic-tab:hover {
+    transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* The topic that is open right now */
+.topic-tab.active {
+    border-color: rgba(167, 139, 250, 0.7);
+    background: rgba(124, 92, 255, 0.18);
+}
+
+.topic-tab-name {
+    font-weight: 600;
+}
+
+.topic-tab-count {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #67e8f9;
+}
+
+/* The small progress bar goes under both texts */
+.topic-tab .progress-bar {
+    grid-column: 1 / -1;
+    height: 5px;
+    margin: 0;
+}
+
+/* ----- Right side: the open topic ----- */
+/* counter-reset starts the problem numbers again at 1 */
+.topic-panel {
+    position: relative;
+    padding: 0 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+    counter-reset: problem;
+}
+
+/* Gradient line on the top edge of the panel */
+.topic-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #7c5cff, #22d3ee);
+}
+
+.topic-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 26px 24px 14px;
+}
+
+.topic-name {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.topic-count {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.12);
+    color: #67e8f9;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* Progress bar: the gradient part grows with the solved problems */
+.progress-bar {
+    height: 8px;
+    margin: 0 24px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7c5cff, #22d3ee);
+    transition: width 0.5s ease;
+}
+
+/* One problem row: number, tick box, title, platform and Solve link */
+.problem {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 4px 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    counter-increment: problem;
+    transition: background 0.25s ease;
+}
+
+.problem:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* The number (01, 02, 03) is made by CSS, so JS does not need to write it */
+.problem::before {
+    content: counter(problem, decimal-leading-zero);
+    min-width: 24px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #6b6b82;
+}
+
+/* Our own tick box instead of the browser one */
+.problem input {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.problem input:hover {
+    border-color: #67e8f9;
+    transform: scale(1.1);
+}
+
+/* When ticked: filled circle with a white check mark */
+.problem input:checked {
+    border-color: transparent;
+    background-color: #10b981;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+}
+
+.problem-title {
+    flex: 1;
+    font-weight: 500;
+}
+
+/* A solved problem: soft green row, line through the title */
+.problem.done {
+    background: rgba(16, 185, 129, 0.09);
+}
+
+.problem.done::before {
+    color: #34d399;
+}
+
+.problem.done .problem-title {
+    color: #7b8794;
+    text-decoration: line-through;
+}
+
+.problem-platform {
+    padding: 3px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #9a9ab0;
+}
+
+/* One color for each platform (text, soft background and border) */
+.platform-leetcode {
+    color: #ffa116;
+    background: rgba(255, 161, 22, 0.12);
+    border-color: rgba(255, 161, 22, 0.4);
+}
+
+.platform-geeksforgeeks {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    border-color: rgba(74, 222, 128, 0.4);
+}
+
+.platform-hackerrank {
+    color: #2ec866;
+    background: rgba(46, 200, 102, 0.12);
+    border-color: rgba(46, 200, 102, 0.4);
+}
+
+.platform-codechef {
+    color: #d6a15c;
+    background: rgba(214, 161, 92, 0.12);
+    border-color: rgba(214, 161, 92, 0.4);
+}
+
+.platform-codeforces {
+    color: #5eb5f0;
+    background: rgba(94, 181, 240, 0.12);
+    border-color: rgba(94, 181, 240, 0.4);
+}
+.solve-link {
+    padding: 6px 16px;
+    border: 1px solid rgba(167, 139, 250, 0.5);
+    border-radius: 999px;
+    color: #c4b5ff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.solve-link:hover {
+    background: linear-gradient(135deg, #7c5cff, #22d3ee);
+    border-color: transparent;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+    .topnav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .tracker-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .topic-menu {
+        position: static;
+    }
+
+    .problem {
+        flex-wrap: wrap;
+    }
+}
+
+/* Switch animations off for people who asked their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
