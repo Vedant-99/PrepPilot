@@ -2,7 +2,7 @@
 It is an interview-preparation web app for students and freshers.
 It brings mock interview practice, resume checking, coding practice and a placement tracker into one place.
 
-**Live Demo:** https://preppilot-bv16.onrender.com
+**Live Demo:** https://preppilot-bvl6.onrender.com/
 
 > The demo runs on Rendor's free plan. The server sleeps when nobody uses it, so the first load can be slow.
 Also, the database also **resets** on the free plan, so accounts and saved data can disappear.
